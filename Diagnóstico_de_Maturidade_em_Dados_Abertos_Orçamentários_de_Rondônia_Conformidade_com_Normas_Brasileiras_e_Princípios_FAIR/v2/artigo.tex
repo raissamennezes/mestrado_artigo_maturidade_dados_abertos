@@ -1,0 +1,380 @@
+\documentclass[12pt,a4paper]{article}
+
+% Pacotes essenciais
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{longtable}
+
+% Configurações de página
+\geometry{
+  a4paper,
+  left=3cm,
+  right=2cm,
+  top=3cm,
+  bottom=2cm
+}
+
+% Espaçamento entre linhas
+\onehalfspacing
+
+% Configurações de hyperlinks
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=blue,
+    pdftitle={Conformidade e Maturidade em Dados Abertos Orçamentários},
+    pdfauthor={Raissa da Silva de Menezes Korehisa},
+}
+
+% Título e autoria
+\title{\textbf{Conformidade e Maturidade em Dados Abertos Orçamentários: Diagnóstico em Municípios de Rondônia à Luz das Normas Brasileiras e Princípios FAIR}}
+
+\author{
+  Raissa da Silva de Menezes Korehisa\\
+  \small Mestranda em Governança e Transformação Digital\\
+  \small Disciplina: Análise de Dados
+}
+
+\date{2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este estudo apresenta um diagnóstico sistemático da conformidade e maturidade dos dados abertos orçamentários publicados nos portais de transparência dos 52 municípios de Rondônia. O objetivo é avaliar o nível de abertura, estruturação e acessibilidade dessas informações à luz das normas brasileiras (Lei Complementar 131/2009, Lei de Acesso à Informação e Decreto 8.777/2016) e dos princípios FAIR (Findable, Accessible, Interoperable, Reusable) adaptados ao contexto de dados governamentais. A pesquisa adota uma abordagem metodológica em duas fases: (1) censo completo dos 52 municípios para mapeamento geral de disponibilidade; e (2) avaliação profunda de uma amostra estratificada de 12-15 municípios utilizando matriz tridimensional de conformidade. Os resultados esperados incluem a identificação de lacunas técnicas e informacionais que impedem a interoperabilidade e o reuso dos dados, bem como a proposição de diretrizes para padronização mínima dos portais municipais. Este artigo constitui o alicerce empírico para o desenvolvimento do Framework de Governança de Dados Públicos "LLM-Ready", identificando as lacunas práticas que o framework deverá endereçar no contexto da integração com Inteligência Artificial.
+\end{abstract}
+
+\textbf{Palavras-chave:} Dados Abertos; Transparência Pública; Governança de Dados; Princípios FAIR; Dados Orçamentários; Municípios; Rondônia.
+
+\newpage
+
+\section{Introdução}
+
+A transparência pública constitui um dos pilares fundamentais da democracia contemporânea, permitindo que cidadãos exerçam controle social sobre as ações governamentais e participem ativamente dos processos de tomada de decisão \cite{cerrillo2021data}. No Brasil, o arcabouço normativo para transparência e acesso à informação foi significativamente fortalecido nas últimas décadas, com a promulgação da Lei Complementar 131/2009 (Lei da Transparência) \cite{lei131}, da Lei 12.527/2011 (Lei de Acesso à Informação - LAI) \cite{lai2011} e do Decreto 8.777/2016, que instituiu a Política de Dados Abertos do Poder Executivo Federal.
+
+Apesar desse robusto arcabouço legal, persiste uma lacuna significativa entre as normas estabelecidas e sua efetiva implementação, especialmente em nível municipal \cite{docarmo2024data, filgueiras2025institutional}. A qualidade, estruturação e acessibilidade dos dados publicados nos portais de transparência municipais variam consideravelmente, dificultando não apenas o exercício do controle social, mas também a integração e o reuso dessas informações para análises mais sofisticadas e desenvolvimento de soluções tecnológicas baseadas em Inteligência Artificial.
+
+\subsection{Contexto da Pesquisa}
+
+Este estudo insere-se no contexto de uma dissertação de mestrado em Governança e Transformação Digital, que tem como objetivo desenvolver um \textit{Framework de Governança de Dados Públicos na Era da Inteligência Artificial}. O framework proposto visa estruturar dados abertos de forma que sejam "LLM-Ready" (prontos para integração com Large Language Models e outras tecnologias de IA), com foco específico em dados de receitas, despesas e contratos públicos.
+
+A governança de dados no setor público tem se tornado cada vez mais complexa devido ao volume crescente de informações geradas, à pluralidade de usos dados aos dados públicos e à sua dispersão entre diferentes organizações e unidades \cite{cerrillo2021data, bayat2023digitization}. Nesse contexto, a transparência deixa de ser resultado apenas da disponibilização de informações e passa a exigir processos complexos que envolvem diferentes fontes, pessoas, dados e canais de comunicação \cite{bozkurt2025assessing}.
+
+\subsection{Problema de Pesquisa}
+
+O Brasil possui um arcabouço normativo robusto para dados abertos, mas desconhecemos o grau real de implementação e qualidade dos dados publicados em nível municipal. Essa lacuna é particularmente crítica no domínio dos dados orçamentários, que são essenciais para a transparência fiscal e o controle social das finanças públicas.
+
+Dados mal estruturados impedem análises automatizadas, a falta de interoperabilidade dificulta a integração com sistemas de IA, e a ausência de metadados prejudica a interpretação semântica das informações \cite{quarati2023open, lunareyesharrison2024enterprise}. Essas deficiências têm implicações diretas para a capacidade de governos, cidadãos e pesquisadores utilizarem efetivamente os dados públicos para tomada de decisão, desenvolvimento de políticas e inovação tecnológica.
+
+\subsection{Lacuna na Literatura}
+
+Um mapeamento sistemático da literatura sobre ontologias e Web Semântica em dados públicos (2020-2025), realizado nas bases Scopus e Web of Science, identificou 23 artigos relevantes. Desses estudos, nenhum aborda especificamente a execução orçamentária e financeira municipal. A predominância de estudos europeus (52,2\%) e a ausência de pesquisas latino-americanas sobre o tema evidenciam uma lacuna significativa que este estudo pretende preencher.
+
+Os domínios mais estudados incluem saúde (26\%), administração pública (22\%) e cidades inteligentes (17\%), mas o domínio crítico de dados orçamentários permanece inexplorado sob a ótica de governança de dados e princípios FAIR.
+
+\subsection{Objetivos}
+
+\subsubsection{Objetivo Geral}
+
+Avaliar o nível de conformidade dos portais de transparência municipais de Rondônia com as normas brasileiras de dados abertos e com os princípios FAIR adaptados ao contexto de dados governamentais.
+
+\subsubsection{Objetivos Específicos}
+
+\begin{enumerate}
+    \item Mapear a disponibilidade de dados orçamentários nos 52 municípios de Rondônia;
+    \item Avaliar a conformidade dos dados publicados com as normas brasileiras (LC 131/2009, LAI, Decreto 8.777/2016);
+    \item Avaliar a aderência dos dados aos princípios FAIR adaptados;
+    \item Identificar padrões de disponibilização predominantes (formatos, granularidade, atualização);
+    \item Analisar correlações entre características municipais e níveis de maturidade em governança de dados;
+    \item Identificar perfis típicos de maturidade através de análise de clusters.
+\end{enumerate}
+
+\subsection{Justificativa}
+
+Este estudo justifica-se por três razões principais:
+
+\textbf{Originalidade:} Constitui uma das primeiras avaliações de dados orçamentários municipais brasileiros sob a ótica dos princípios FAIR e governança de dados, preenchendo lacuna identificada na literatura internacional.
+
+\textbf{Relevância prática:} Os resultados fornecerão diagnóstico utilizável por gestores municipais, Tribunal de Contas do Estado de Rondônia (TCE-RO) e órgãos de controle para identificação de boas práticas e desenvolvimento de políticas de melhoria da transparência \cite{salvador2023local, kersing2022changing}.
+
+\textbf{Contribuição teórica:} O estudo operacionaliza conformidade normativa e princípios FAIR no contexto brasileiro, contribuindo para a teoria de governança de dados no setor público e transparência baseada em evidências \cite{cerrillo2021data, filgueiras2025institutional}.
+
+\section{Fundamentação Teórica}
+
+\subsection{Governança de Dados no Setor Público}
+
+A governança de dados no setor público vai além da simples gestão de dados, adotando uma abordagem holística que permite que as informações sejam governadas corretamente \cite{cerrillo2021data}. Isso envolve maior coordenação, bem como uma abordagem interdisciplinar que reúne diferentes profissionais (gestores públicos, gerentes de registros, tecnólogos e juristas, entre outros), ajudando a gerenciar os riscos enfrentados pela organização usando as informações e dados que ela gerencia, bem como otimizar seu valor.
+
+Segundo \cite{cerrillo2021data}, a governança de dados é definida como o conjunto de princípios, valores e padrões que orientam a interação na tomada de decisão entre os atores envolvidos no desenvolvimento de uma determinada política pública. O objetivo principal desses mecanismos é definir e implementar políticas de dados que aumentem a qualidade e o valor dos dados dentro de uma organização ou seu ambiente.
+
+A qualidade dos dados é necessária para que eles realmente atendam aos deveres de transparência pública, abrindo canais de transparência e aumentando o valor dos dados fornecidos ao público \cite{quarati2023open}. Isso é alcançado através de sistemas apropriados de dados e gerenciamento de registros que garantem que essas qualidades sejam mantidas ao longo do tempo.
+
+\subsection{Transparência Pública e Dados Abertos}
+
+A transparência busca ajudar os cidadãos a descobrir efetivamente o que está acontecendo no governo, com base no conhecimento dos dados gerados pelas agências governamentais, abrindo-os ao escrutínio dos cidadãos a quem o governo é responsável pelas decisões que toma, como as toma e como gerencia os fundos públicos \cite{cerrillo2021data, golub2021why}.
+
+No entanto, a transparência tornou-se mais complexa nos últimos anos devido a diversos fatores \cite{cerrillo2021data}:
+
+\begin{enumerate}
+    \item O volume de informações gerado pelas agências governamentais cresceu exponencialmente;
+    \item Os possíveis usos dos dados gerados e disseminados pelas agências governamentais também aumentaram significativamente;
+    \item Os dados públicos estão espalhados entre diferentes órgãos e unidades;
+    \item A transparência é mediada por diferentes atores, não apenas dentro do governo, mas também pela sociedade civil e empresas;
+    \item A transparência é canalizada através de uma variedade de mecanismos que permitem aos cidadãos acessar dados públicos.
+\end{enumerate}
+
+\subsection{Princípios FAIR}
+
+Os princípios FAIR (Findable, Accessible, Interoperable, Reusable) foram originalmente desenvolvidos para dados científicos, mas têm sido cada vez mais adaptados para o contexto de dados governamentais \cite{quarati2023open}. No contexto de dados abertos governamentais, os princípios FAIR podem ser interpretados da seguinte forma:
+
+\textbf{Findable (Localizável):} Os dados devem ser facilmente encontráveis por humanos e máquinas. Isso requer identificadores persistentes, metadados ricos e registro em recursos pesquisáveis.
+
+\textbf{Accessible (Acessível):} Os dados devem ser acessíveis através de protocolos padronizados e abertos, com metadados disponíveis mesmo quando os dados não estiverem mais acessíveis.
+
+\textbf{Interoperable (Interoperável):} Os dados devem usar vocabulários padronizados e incluir referências a outros dados relevantes, permitindo integração com diferentes sistemas e conjuntos de dados.
+
+\textbf{Reusable (Reutilizável):} Os dados devem estar bem documentados, com licenças claras e informações sobre proveniência, permitindo que sejam reutilizados em diferentes contextos \cite{quarati2023open, zhang2025evaluating}.
+
+\subsection{Arcabouço Normativo Brasileiro}
+
+O Brasil possui um arcabouço normativo robusto para transparência e dados abertos:
+
+\textbf{Lei Complementar 131/2009:} Estabelece normas de transparência na gestão fiscal, determinando a disponibilização em tempo real de informações detalhadas sobre a execução orçamentária e financeira \cite{lei131}.
+
+\textbf{Lei de Acesso à Informação (Lei 12.527/2011):} Regula o acesso a informações públicas, estabelecendo procedimentos e prazos para atendimento de solicitações \cite{lai2011}.
+
+\textbf{Decreto 8.777/2016:} Institui a Política de Dados Abertos do Poder Executivo Federal, estabelecendo diretrizes para publicação de dados em formato aberto.
+
+\textbf{Infraestrutura Nacional de Dados Abertos (INDA):} Fornece padrões, ferramentas e processos para facilitar a publicação e o uso de dados abertos \cite{inda}.
+
+\section{Metodologia}
+
+Este estudo adota uma abordagem metodológica mista, combinando análise quantitativa e qualitativa para avaliar a conformidade e maturidade dos dados orçamentários municipais. A metodologia está estruturada em duas fases principais: censo completo e amostra aprofundada.
+
+\subsection{Natureza da Pesquisa}
+
+A pesquisa caracteriza-se como:
+
+\begin{itemize}
+    \item \textbf{Descritiva:} Mapeia e caracteriza o estado atual da publicação de dados orçamentários;
+    \item \textbf{Exploratória:} Investiga padrões e correlações ainda não documentados na literatura;
+    \item \textbf{Aplicada:} Gera conhecimento com aplicação prática para gestores públicos e órgãos de controle.
+\end{itemize}
+
+\subsection{Desenho Metodológico}
+
+O estudo adota uma abordagem em duas fases complementares:
+
+\subsubsection{Fase 1: Censo}
+
+\textbf{Universo:} 52 municípios de Rondônia
+
+\textbf{Objetivo:} Mapeamento geral de disponibilidade de dados orçamentários
+
+\textbf{Instrumento:} Checklist rápido com 8 campos objetivos
+
+\textbf{Resultado:} Panorama geral e estratificação para seleção da amostra
+
+\subsubsection{Fase 2: Amostra Aprofundada}
+
+\textbf{Amostra:} 10-12 municípios estratificados
+
+\textbf{Objetivo:} Avaliação profunda de conformidade normativa e aderência aos princípios FAIR
+
+\textbf{Instrumento:} Matriz tridimensional com 44 pontos de avaliação
+
+\textbf{Resultado:} Scores de maturidade detalhados por dimensão
+
+\section{Coleta de Dados}
+
+A coleta de dados constitui a etapa central deste estudo, uma vez que possibilita identificar o nível de abertura, padronização e acessibilidade das informações orçamentárias disponibilizadas pelos municípios de Rondônia em seus portais de transparência. O processo será conduzido de forma sistemática, com foco na rastreabilidade e reprodutibilidade das observações, seguindo princípios de transparência metodológica e boas práticas de pesquisa em dados públicos.
+
+\subsection{Universo e Amostra}
+
+O universo de análise abrange, na primeira etapa de análise, as 52 prefeituras municipais do Estado de Rondônia, conforme a divisão administrativa do Instituto Brasileiro de Geografia e Estatística \cite{ibge2024}. A escolha dessa amostra completa decorre da relevância dos municípios como entes responsáveis pela execução orçamentária e pela prestação direta de contas à sociedade, sendo seus portais de transparência instrumentos obrigatórios pela Lei Complementar nº 131/2009 (Lei da Transparência) \cite{lei131} e pela Lei nº 12.527/2011 (Lei de Acesso à Informação) \cite{lai2011}.
+
+\subsection{Identificação das Fontes}
+
+Para cada município, será identificado o portal oficial de transparência a partir das seguintes fontes:
+
+\begin{enumerate}
+    \item Portal da Transparência do Governo Federal (\url{https://transparencia.gov.br}), que lista links para portais estaduais e municipais;
+    \item Associação Rondoniense dos Municípios (AROM) e site institucional das prefeituras;
+    \item Resultados de busca controlada no Google, utilizando o padrão "Portal da Transparência + [nome do município] + Rondônia".
+\end{enumerate}
+
+Todos os endereços coletados serão registrados em planilha própria, contendo o domínio principal e as seções específicas relacionadas à execução orçamentária, receitas e despesas.
+
+\subsection{Procedimento de Coleta}
+
+A coleta será realizada manualmente e, quando tecnicamente viável, de forma automatizada com scripts Python, utilizando as bibliotecas \texttt{requests}, \texttt{BeautifulSoup} e \texttt{pandas} para extração e catalogação preliminar de informações. Em ambos os casos, serão observados os princípios éticos e legais de acesso a dados públicos, respeitando as restrições impostas por mecanismos de autenticação ou proteção de página.
+
+Para cada município, serão verificados e documentados os seguintes atributos:
+
+\begin{table}[htbp]
+\centering
+\caption{Atributos coletados para cada portal municipal}
+\label{tab:atributos}
+\begin{tabular}{@{}lp{6cm}l@{}}
+\toprule
+\textbf{Categoria} & \textbf{Descrição} & \textbf{Tipo de Dado} \\
+\midrule
+Formato & Formato de publicação do dado orçamentário (CSV, XLS, XML, JSON, RDF, PDF, apenas visualização) & Categórico \\
+\addlinespace
+Acesso via API & Indica se há API pública ou endpoint de serviço (REST, OData, SPARQL, etc.) & Binário (Sim/Não) \\
+\addlinespace
+Metadados/Dicionário & Existência de documentação técnica ou dicionário de dados & Binário (Sim/Não) \\
+\addlinespace
+Frequência de Atualização & Periodicidade informada ou observada (mensal, trimestral, anual, não informada) & Categórico \\
+\addlinespace
+Barreiras de Acesso & Mecanismos que dificultam o acesso (login, captcha, visualização dinâmica, tempo de carregamento) & Texto livre \\
+\addlinespace
+Observações & Notas qualitativas sobre a estrutura e navegabilidade & Texto livre \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cada variável será codificada de forma padronizada, com códigos de 0 a 5 representando o nível de abertura, conforme critérios adaptados da Open Data Charter \cite{opendatacharter2015} e da Infraestrutura Nacional de Dados Abertos \cite{inda}:
+
+\begin{itemize}
+    \item \textbf{0:} dados inexistentes;
+    \item \textbf{1:} apenas visualização (sem download);
+    \item \textbf{2:} disponível em formato fechado (PDF, DOC);
+    \item \textbf{3:} disponível em formato aberto, mas sem metadados;
+    \item \textbf{4:} disponível em formato aberto com metadados parciais;
+    \item \textbf{5:} formato aberto, com metadados completos e acesso via API.
+\end{itemize}
+
+\subsection{Registro e Armazenamento}
+
+Os dados coletados serão armazenados em uma planilha central de controle (formato .csv), hospedada em repositório controlado (Google Sheets e backup em GitHub privado). Cada linha corresponderá a um município, e cada coluna representará um critério de abertura e governança.
+
+Além da planilha, serão arquivadas evidências documentais (capturas de tela, URLs e carimbo de data/hora) para garantir a verificabilidade do diagnóstico. Esse material servirá de base para análises estatísticas e qualitativas nas etapas seguintes.
+
+\subsection{Controle de Qualidade}
+
+Durante a coleta, será realizada uma dupla verificação das observações por dois avaliadores independentes — a pesquisadora principal e uma colaboradora revisora — a fim de reduzir vieses e erros de classificação. Divergências serão resolvidas por consenso, garantindo maior confiabilidade aos resultados.
+
+\section{Análise de Dados}
+
+\subsection{Análises Descritivas}
+
+Para o censo completo (n=52), serão calculadas:
+
+\begin{itemize}
+    \item Distribuição de formatos de publicação;
+    \item Percentual de disponibilidade por tipo de dado;
+    \item Defasagem temporal média na atualização;
+    \item Mapas e visualizações geográficas da maturidade.
+\end{itemize}
+
+Para a amostra aprofundada (n=12-15), serão calculadas:
+
+\begin{itemize}
+    \item Médias e medianas de scores por dimensão;
+    \item Distribuições de conformidade;
+    \item Rankings de maturidade.
+\end{itemize}
+
+\subsection{Análises Inferenciais}
+
+\textbf{Testes não-paramétricos:} Kruskal-Wallis e Mann-Whitney para comparação entre grupos de municípios (por porte, região, capacidade institucional).
+
+\textbf{Correlação de Spearman:} Para identificar relações entre características municipais (população, PIB per capita, receita per capita) e scores de maturidade.
+
+\textbf{Análise de cluster:} K-means para identificação de perfis típicos de maturidade em governança de dados.
+
+\textbf{Regressão (se viável):} Para identificar determinantes dos scores de maturidade.
+
+\subsection{Variáveis Explicativas}
+
+Serão coletados dados secundários para análise de correlações:
+
+\textbf{Demográficas:} População (IBGE), densidade demográfica, localização (capital/interior).
+
+\textbf{Econômicas:} PIB per capita (IBGE), receita per capita, dependência de transferências.
+
+\textbf{Institucionais:} Escala Brasil Transparente (CGU), existência de controladoria, capacidade técnica (proxy).
+
+\subsection{Software}
+
+\begin{itemize}
+    \item \textbf{Análises descritivas:} Excel, Power BI
+    \item \textbf{Análises inferenciais:} JASP ou Python (pandas, scipy, scikit-learn)
+    \item \textbf{Visualizações:} Matplotlib, Seaborn, Power BI
+\end{itemize}
+
+\section{Resultados Esperados}
+
+\subsection{Produtos Empíricos}
+
+\begin{enumerate}
+    \item \textbf{Mapa de disponibilidade} dos 52 municípios de Rondônia;
+    \item \textbf{Índice de Maturidade} (0-44 pontos) para a amostra estratificada;
+    \item \textbf{Diagnóstico por dimensão} (Legal, FAIR, INDA);
+    \item \textbf{Tipologia de perfis} através de análise de clusters;
+    \item \textbf{Ranking comparativo} dos municípios avaliados;
+    \item \textbf{Identificação de correlações} com características municipais.
+\end{enumerate}
+
+\subsection{Achados Esperados}
+
+Com base na literatura e em estudos similares \cite{docarmo2024data,emigawaty2023kmeans, wilson2021beyond}, espera-se encontrar:
+
+\begin{itemize}
+    \item Heterogeneidade significativa entre municípios;
+    \item Baixa conformidade geral com normas (hipótese);
+    \item Predominância de formatos não-estruturados (PDF);
+    \item Ausência generalizada de metadados;
+    \item Correlação positiva entre porte/capacidade institucional e qualidade dos dados;
+    \item Defasagem temporal significativa nos dados publicados.
+\end{itemize}
+
+\subsection{Contribuições}
+
+\subsubsection{Contribuições Acadêmicas}
+
+\begin{itemize}
+    \item Primeira avaliação sistemática de dados orçamentários municipais brasileiros sob ótica FAIR;
+    \item Operacionalização de conformidade normativa de forma replicável;
+    \item Fundamentação empírica para framework de governança de dados "LLM-Ready".
+\end{itemize}
+
+\subsubsection{Contribuições Práticas}
+
+\begin{itemize}
+    \item Diagnóstico utilizável por gestores municipais e TCE-RO;
+    \item Identificação de boas práticas e gargalos;
+    \item Subsídios para políticas de melhoria de transparência;
+    \item Diretrizes para padronização mínima dos portais municipais.
+\end{itemize}
+
+
+\section{Considerações Finais}
+
+Este estudo propõe uma avaliação sistemática e empiricamente fundamentada da conformidade e maturidade de dados abertos orçamentários em 52 municípios de Rondônia, operacionalizando normas brasileiras e princípios FAIR de forma inédita no contexto de dados orçamentários municipais.
+
+A pesquisa é viável do ponto de vista metodológico, original em sua abordagem e potencialmente impactante tanto do ponto de vista acadêmico quanto prático. Os resultados fornecerão subsídios concretos para o desenvolvimento de políticas públicas de transparência e para o aprimoramento dos portais municipais.
+
+Mais importante, este artigo constitui o alicerce empírico para o desenvolvimento do Framework de Governança de Dados Públicos "LLM-Ready", identificando as lacunas práticas que o framework deverá endereçar para viabilizar a integração efetiva de dados públicos com tecnologias de Inteligência Artificial.
+
+A estratificação da amostra garante que o estudo capture a diversidade de realidades municipais em Rondônia, permitindo análises comparativas robustas e a identificação de padrões que possam ser generalizados para outros contextos. A flexibilidade metodológica permite ajustes sem comprometer a qualidade e validade dos resultados.
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+
+\end{document}
+
